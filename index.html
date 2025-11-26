@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Простая страница — переход</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;background:#ff0000}
+    .card{background:#fff;padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.08);text-align:center}
+    button{padding:10px 18px;border-radius:8px;border:0;cursor:pointer;font-size:16px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Мой сайт</h1>
+    <p>Нажми кнопку — откроется новая страница с сообщением и котиком.</p>
+    <button id="openBtn">Открыть страницу</button>
+  </div>
+
+  <script>
+    document.getElementById('openBtn').addEventListener('click', function () {
+      var w = window.open('', '_blank');
+
+      var html = `<!doctype html>
+      <html lang="ru">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Просьба</title>
+        <style>
+          body{font-family:Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;flex-direction:column;height:100vh;margin:0;background:#ff0000;color:#000}
+          .box{text-align:center}
+          h1{font-size:40px;margin-bottom:20px;animation:move 2s infinite alternate;color:#000;font-weight:900}
+          @keyframes move{0%{transform:translateX(-20px);}100%{transform:translateX(20px);}}
+          p{font-size:24px;margin-bottom:20px;color:#000}
+          img{width:260px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+        </style>
+      </head>
+      <body>
+        <div class="box">
+          <h1>ПАПА ПОЖАЛУСТА</h1>
+          <p>Дайте деньги 5000 🥺</p>
+          <img src="https://placekitten.com/400/400" alt="Котик">
+        </div>
+      </body>
+      </html>`;
+
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+    });
+  </script>
+</body>
+</html>
